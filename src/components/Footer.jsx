@@ -17,7 +17,7 @@ export function Newsletter() {
         <div className="relative grid items-center gap-8 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl font-bold sm:text-4xl">Get 15% off your first order</h2>
-            <p className="mt-2 text-white/80">Join 20,000+ tech lovers. New drops, deals and tips – no spam.</p>
+            <p className="mt-2 text-white/80">New arrivals and deals, about twice a month. No spam.</p>
           </div>
           {done ? (
             <p className="flex items-center gap-3 rounded-2xl bg-white/15 px-5 py-4 font-medium animate-pop"><FiCheck className="text-volt" size={22} /> You're in! Use code <b className="text-volt">WELCOME15</b> at checkout.</p>

@@ -4,7 +4,7 @@ import { PHOTOS, img } from '../data/products'
 import { useTitle } from '../lib/utils'
 import { PageHeader, Reveal, SectionHeading } from '../components/ui'
 
-const STATS = [['50K+', 'Happy customers'], ['1,200+', 'Products shipped daily'], ['4.8/5', 'Average rating'], ['30+', 'Partner brands']]
+const STATS = [['14', 'People on our team'], ['200+', 'Products in stock'], ['30', 'Brands we sell'], ['2 years', 'Warranty on every order']]
 const VALUES = [
   { icon: FiAward, title: '100% genuine', text: 'Every product comes straight from the brand or an authorised distributor.' },
   { icon: FiZap, title: 'Fast delivery', text: 'Orders ship the same day and arrive in 1–5 days, tracked all the way.' },
@@ -29,7 +29,7 @@ export default function About() {
           <img src={img(PHOTOS.fl9, 1100)} alt="Voltix team workspace" loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover" />
           <div className="absolute -bottom-6 -right-2 rounded-3xl bg-volt p-6 shadow-lift sm:-right-6">
             <p className="font-display text-4xl font-bold">5 years</p>
-            <p className="text-sm font-medium">of happy customers</p>
+            <p className="text-sm font-medium">selling tech online</p>
           </div>
         </Reveal>
         <Reveal delay={120}>
