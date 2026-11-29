@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 // Tiny hash router: works on GitHub Pages / Netlify without server rewrites.
-// URLs look like  #/shop?cat=audio  or  #/product/nova-buds-pro
+// URLs look like  #/shop?cat=audio  or  #/product/e5-wireless-earbuds
 const parse = () => {
   const raw = window.location.hash.replace(/^#/, '') || '/'
   const [path, qs = ''] = raw.split('?')

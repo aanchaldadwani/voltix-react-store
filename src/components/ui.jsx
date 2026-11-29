@@ -70,8 +70,6 @@ export function SectionHeading({ eyebrow, title, text, center, action }) {
 export function PageHeader({ title, text, crumbs = [] }) {
   return (
     <section className="relative overflow-hidden bg-ink text-white">
-      <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-brand/40 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-volt/20 blur-3xl" />
       <div className="container-x relative py-14 sm:py-20">
         <nav className="flex flex-wrap items-center gap-1 text-sm text-white/60" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-volt">Home</Link>

@@ -14,7 +14,6 @@ export function Newsletter() {
   return (
     <section className="container-x py-16">
       <div className="relative overflow-hidden rounded-[2rem] bg-brand px-6 py-12 text-white sm:px-12">
-        <div className="pointer-events-none absolute -right-10 -top-16 size-64 rounded-full bg-volt/30 blur-3xl" />
         <div className="relative grid items-center gap-8 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl font-bold sm:text-4xl">Get 15% off your first order</h2>

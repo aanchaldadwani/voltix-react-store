@@ -8,14 +8,14 @@ const STATS = [['50K+', 'Happy customers'], ['1,200+', 'Products shipped daily']
 const VALUES = [
   { icon: FiAward, title: '100% genuine', text: 'Every product comes straight from the brand or an authorised distributor.' },
   { icon: FiZap, title: 'Fast delivery', text: 'Orders ship the same day and arrive in 1–5 days, tracked all the way.' },
-  { icon: FiHeart, title: 'Real support', text: 'Talk to real people who know tech – by chat, email or phone, 7 days a week.' },
-  { icon: FiGlobe, title: 'Greener packaging', text: 'Recycled, plastic-free boxes on every order since 2024.' },
+  { icon: FiHeart, title: 'Real support', text: 'Chat, email or phone, answered by our own team, Monday to Saturday.' },
+  { icon: FiGlobe, title: 'Greener packaging', text: 'Recycled boxes and paper filling instead of plastic.' },
 ]
 const TIMELINE = [
-  ['2021', 'Voltix starts as a small online gadget shop run by two friends.'],
-  ['2022', 'We reach 10,000 customers and launch our own Voltix accessories.'],
-  ['2024', 'Same-day delivery arrives, along with plastic-free packaging.'],
-  ['2026', '50,000+ customers and a new warehouse for faster shipping.'],
+  ['2021', 'Two friends start selling headphones and chargers online from a spare room.'],
+  ['2022', 'First warehouse, and our own Voltix keyboards and mice.'],
+  ['2024', 'Same-day dispatch for orders placed before 2 pm.'],
+  ['2026', 'Around 200 products from 30 brands, and a small team of 14.'],
 ]
 
 export default function About() {
@@ -34,9 +34,9 @@ export default function About() {
         </Reveal>
         <Reveal delay={120}>
           <span className="eyebrow">Our story</span>
-          <h2 className="mt-3 text-4xl font-bold">From a small shop to 50,000 customers</h2>
-          <p className="mt-5 leading-relaxed text-muted">Voltix started with a simple idea: buying tech online should feel exciting, not stressful. No fake products, no hidden fees and no waiting weeks for delivery.</p>
-          <p className="mt-4 leading-relaxed text-muted">Today we work with 30+ trusted brands, test what we sell, and back everything with a 2-year warranty and 30-day returns.</p>
+          <h2 className="mt-3 text-4xl font-bold">Why we started Voltix</h2>
+          <p className="mt-5 leading-relaxed text-muted">We kept buying gadgets online that turned out to be fakes, or arrived weeks late. So we started a shop that only sells what we can source from the brand or an authorised distributor.</p>
+          <p className="mt-4 leading-relaxed text-muted">We test what we sell, answer questions ourselves, and every order comes with a 2-year warranty and 30-day returns.</p>
           <Link to="/shop" className="btn-primary mt-8">Explore the shop <FiArrowRight /></Link>
         </Reveal>
       </section>

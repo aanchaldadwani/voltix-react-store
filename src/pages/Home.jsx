@@ -9,9 +9,9 @@ import { Reveal, SectionHeading, Stars } from '../components/ui'
 import { Newsletter } from '../components/Footer'
 
 const SLIDES = [
-  { eyebrow: 'New season audio', title: 'Hear every detail.', text: 'Aura ANC headphones with 40-hour battery and studio-grade sound. Now 25% off.', cta: '/product/aura-anc-wireless-headphones', photo: PHOTOS.fl6, accent: 'from-brand/70' },
-  { eyebrow: 'Smart wearables', title: 'Your health, on your wrist.', text: 'Volt Watch Series 5 – GPS, heart-rate and a 7-day battery in one sleek design.', cta: '/product/volt-watch-series-5', photo: PHOTOS.w1, accent: 'from-ink/80' },
-  { eyebrow: 'Level up your setup', title: 'Built for play & work.', text: 'Mechanical keyboards, VR headsets and controllers made for long sessions.', cta: '/shop?cat=gaming', photo: PHOTOS.kb2, accent: 'from-brand/60' },
+  { eyebrow: 'Headphones sale', title: 'Noise-cancelling headphones, now $149', text: 'The H700 has 40 hours of battery and folds flat for travel. $50 off until Sunday.', cta: '/product/h700-noise-cancelling-headphones', photo: PHOTOS.fl6, accent: 'from-brand/70' },
+  { eyebrow: 'Smartwatches', title: 'Track your runs without your phone', text: 'Fit 3 has built-in GPS, heart-rate tracking and about a week of battery.', cta: '/product/fit-3-smartwatch', photo: PHOTOS.w1, accent: 'from-ink/80' },
+  { eyebrow: 'Desk & gaming', title: 'Keyboards, controllers and more', text: 'Mechanical keyboards, mice and controllers, all tested by our team before we list them.', cta: '/shop?cat=gaming', photo: PHOTOS.kb2, accent: 'from-brand/60' },
 ]
 
 function HeroSlider() {
@@ -74,7 +74,7 @@ function useCountdown() {
 
 function DealOfTheDay() {
   const { addToCart } = useStore()
-  const p = findProduct('skyline-mini-drone')
+  const p = findProduct('mini-4k-drone')
   const [h, m, s] = useCountdown()
   return (
     <section className="container-x py-16">
@@ -117,9 +117,9 @@ const TABS = [
 ]
 
 const TESTIMONIALS = [
-  { name: 'Ayesha Khan', role: 'Bought Aura ANC Headphones', text: 'Delivery took two days and the headphones are amazing. The noise cancelling is better than my old pair that cost twice as much.', rating: 5 },
-  { name: 'Daniel Reyes', role: 'Bought Skyline Air 14', text: 'Smooth checkout, clear tracking and the laptop arrived perfectly packed. I will definitely order again.', rating: 5 },
-  { name: 'Sara Malik', role: 'Bought Volt Watch Series 5', text: 'Great prices and genuine products. Support helped me pick the right watch size within minutes.', rating: 5 },
+  { name: 'Ayesha Khan', role: 'Bought H700 Headphones', text: 'Arrived in three days. Noise cancelling is good on the bus, not perfect, but very good for the price.', rating: 4 },
+  { name: 'Daniel Reyes', role: 'Bought Book 14 Laptop', text: 'Tracking updates were clear and the box was packed well. Battery gets me through a full workday.', rating: 5 },
+  { name: 'Sara Malik', role: 'Bought Fit 3 Smartwatch', text: 'I wasn\'t sure which size to get, so I asked on chat and got an answer the same afternoon.', rating: 5 },
 ]
 
 export default function Home() {
@@ -178,7 +178,7 @@ export default function Home() {
       <DealOfTheDay />
 
       <section className="container-x grid gap-5 md:grid-cols-2">
-        {[{ t: 'Up to 30% off audio', s: 'Headphones, earbuds & speakers', to: '/shop?cat=audio', photo: PHOTOS.sp2, dark: false }, { t: 'New: Nova S Series 5G', s: 'Pro-grade night photos', to: '/product/nova-s-series', photo: PHOTOS.ph2, dark: true }].map((b, i) => (
+        {[{ t: 'Up to 30% off audio', s: 'Headphones, earbuds & speakers', to: '/shop?cat=audio', photo: PHOTOS.sp2, dark: false }, { t: 'New: K9 5G Smartphone', s: 'Good night photos, 45 W charging', to: '/product/k9-5g-smartphone-128gb', photo: PHOTOS.ph2, dark: true }].map((b, i) => (
           <Reveal key={b.t} delay={i * 100}>
             <Link to={b.to} className="group relative flex h-64 overflow-hidden rounded-3xl">
               <img src={img(b.photo, 1000)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
@@ -194,7 +194,7 @@ export default function Home() {
       </section>
 
       <section className="container-x pt-20">
-        <SectionHeading center eyebrow="Reviews" title="Loved by 50,000+ customers" text="Rated 4.8 out of 5 from verified buyers." />
+        <SectionHeading center eyebrow="Reviews" title="What customers say" text="A few recent reviews from verified orders." />
         <div className="grid gap-5 md:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
             <Reveal key={t.name} delay={i * 100} className="card flex flex-col p-7">

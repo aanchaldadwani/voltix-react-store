@@ -9,10 +9,10 @@ const COLORS = [
   ['Surface', '#f5f7fb', 'Backgrounds'], ['Line', '#e6e9f2', 'Borders'], ['Muted', '#6b7280', 'Secondary text'], ['Sale', '#ef4444', 'Discounts'],
 ]
 const TYPE = [
-  ['Display / 72', 'text-7xl font-display font-bold', 'Hear every detail.'],
+  ['Display / 72', 'text-7xl font-display font-bold', 'Save $50 today'],
   ['H1 / 48', 'text-5xl font-display font-bold', 'Shop all products'],
   ['H2 / 36', 'text-4xl font-display font-bold', 'Trending right now'],
-  ['H3 / 20', 'text-xl font-display font-semibold', 'Aura ANC Headphones'],
+  ['H3 / 20', 'text-xl font-display font-semibold', 'H700 Noise-Cancelling Headphones'],
   ['Body / 16', 'text-base', 'Active noise cancelling, 40-hour battery and studio-grade sound.'],
   ['Small / 14', 'text-sm text-muted', 'Free shipping on orders over $99'],
 ]
@@ -69,7 +69,7 @@ export default function StyleGuide() {
             <span className="chip bg-sale text-white">-25%</span>
             <span className="chip bg-volt text-ink">Best Seller</span>
             <span className="chip bg-brand text-white">New</span>
-            <span className="chip bg-surface text-muted">Sonora</span>
+            <span className="chip bg-surface text-muted">Halden</span>
             <span className="eyebrow">Eyebrow label</span>
             <Stars value={4.5} size={18} />
           </div>

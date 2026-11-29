@@ -25,7 +25,6 @@ function AuthForms() {
   return (
     <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] bg-white shadow-lift lg:grid-cols-2">
       <div className="relative hidden bg-ink p-12 text-white lg:block">
-        <div className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-brand/50 blur-3xl" />
         <h2 className="relative text-4xl font-bold">Welcome to Voltix</h2>
         <p className="relative mt-3 text-white/70">Create an account to track orders, save your wishlist and check out faster.</p>
         <ul className="relative mt-8 space-y-4 text-sm">
