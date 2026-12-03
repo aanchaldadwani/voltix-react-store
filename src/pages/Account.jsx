@@ -7,12 +7,13 @@ import { cx, money, useTitle } from '../lib/utils'
 import { PageHeader, Field, EmptyState } from '../components/ui'
 
 function AuthForms() {
-  const { login } = useStore()
+  const { signIn, apiEnabled } = useStore()
   const [mode, setMode] = useState('login')
   const [f, setF] = useState({ name: '', email: '', password: '' })
   const [show, setShow] = useState(false)
   const [err, setErr] = useState({})
-  const submit = (e) => {
+  const [busy, setBusy] = useState(false)
+  const submit = async (e) => {
     e.preventDefault()
     const er = {}
     if (mode === 'register' && f.name.trim().length < 3) er.name = 'Enter your full name'
@@ -20,7 +21,14 @@ function AuthForms() {
     if (f.password.length < 6) er.password = 'At least 6 characters'
     setErr(er)
     if (Object.keys(er).length) return
-    login({ name: mode === 'register' ? f.name.trim() : f.email.split('@')[0].replace(/^\w/, (c) => c.toUpperCase()), email: f.email })
+    setBusy(true)
+    try {
+      await signIn(mode, f)
+    } catch (x) {
+      setErr({ form: x.message })
+    } finally {
+      setBusy(false)
+    }
   }
   return (
     <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] bg-white shadow-lift lg:grid-cols-2">
@@ -50,11 +58,43 @@ function AuthForms() {
             </span>
           </Field>
           {mode === 'login' && <div className="flex justify-between text-sm"><label className="flex items-center gap-2"><input type="checkbox" className="accent-brand" /> Remember me</label><button type="button" className="font-medium text-brand">Forgot password?</button></div>}
-          <button className="btn-primary w-full">{mode === 'login' ? 'Login' : 'Create account'}</button>
-          <p className="text-center text-xs text-muted">Demo store – your details stay in this browser only.</p>
+          {err.form && <p role="alert" className="rounded-xl bg-sale/10 px-4 py-3 text-sm font-medium text-sale">{err.form}</p>}
+          <button disabled={busy} className="btn-primary w-full disabled:opacity-60">{busy ? 'Please wait…' : mode === 'login' ? 'Login' : 'Create account'}</button>
+          <p className="text-center text-xs text-muted">{apiEnabled ? 'Your password is stored encrypted on our server.' : 'Demo store – your details stay in this browser only.'}</p>
         </div>
       </form>
     </div>
+  )
+}
+
+function ProfileForm({ user }) {
+  const { updateProfile } = useStore()
+  const [f, setF] = useState({ name: user.name, phone: user.phone ?? '' })
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const save = async (e) => {
+    e.preventDefault()
+    if (f.name.trim().length < 3) return setError('Enter your full name')
+    setBusy(true)
+    setError('')
+    try {
+      await updateProfile({ name: f.name.trim(), phone: f.phone.trim() })
+    } catch (x) {
+      setError(x.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <form onSubmit={save} className="card max-w-2xl p-8">
+      <h2 className="text-xl font-bold">Profile</h2>
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <Field label="Full name" error={error}><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoComplete="name" /></Field>
+        <Field label="Email"><input className="input bg-surface" value={user.email} readOnly /></Field>
+        <Field label="Phone"><input className="input" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} placeholder="+92 300 1234567" autoComplete="tel" /></Field>
+      </div>
+      <button disabled={busy} className="btn-primary mt-6 disabled:opacity-60">{busy ? 'Saving…' : 'Save changes'}</button>
+    </form>
   )
 }
 
@@ -91,7 +131,7 @@ export default function Account() {
                     <div key={o.id} className="card p-6">
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
                         <div><p className="font-semibold">Order #{o.id}</p><p className="text-sm text-muted">{new Date(o.date).toLocaleDateString('en-US', { dateStyle: 'medium' })} · {o.items.length} items</p></div>
-                        <span className="chip bg-amber-100 text-amber-700">{o.status}</span>
+                        <span className={cx('chip', o.status === 'Delivered' ? 'bg-green-100 text-green-700' : o.status === 'Shipped' ? 'bg-brand/10 text-brand' : o.status === 'Cancelled' ? 'bg-sale/10 text-sale' : 'bg-amber-100 text-amber-700')}>{o.status}</span>
                       </div>
                       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                         <div className="flex -space-x-3">{o.items.slice(0, 4).map((i) => <img key={`${i.id}-${i.color}`} src={img(i.photo, 120)} alt="" className="size-12 rounded-full border-2 border-white object-cover" />)}</div>
@@ -102,16 +142,7 @@ export default function Account() {
                 </div>
               ))}
               {tab === 'profile' && (
-                <div className="card max-w-2xl p-8">
-                  <h2 className="text-xl font-bold">Profile</h2>
-                  <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                    <Field label="Full name"><input className="input" defaultValue={user.name} /></Field>
-                    <Field label="Email"><input className="input" defaultValue={user.email} /></Field>
-                    <Field label="Phone"><input className="input" placeholder="+92 300 1234567" /></Field>
-                    <Field label="Birthday"><input className="input" type="date" /></Field>
-                  </div>
-                  <button className="btn-primary mt-6">Save changes</button>
-                </div>
+                <ProfileForm user={user} />
               )}
               {tab === 'address' && (
                 <div className="grid gap-5 sm:grid-cols-2">

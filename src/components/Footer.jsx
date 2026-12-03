@@ -3,13 +3,16 @@ import { FiInstagram, FiTwitter, FiYoutube, FiFacebook, FiSend, FiCheck } from '
 import { Link } from '../lib/router'
 import { CATEGORIES } from '../data/products'
 import { Logo } from './Navbar'
+import { api, apiEnabled } from '../lib/api'
 
 export function Newsletter() {
   const [email, setEmail] = useState('')
   const [done, setDone] = useState(false)
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    if (/^\S+@\S+\.\S+$/.test(email)) setDone(true)
+    if (!/^\S+@\S+\.\S+$/.test(email)) return
+    if (apiEnabled) await api('/newsletter', { method: 'POST', body: { email } }).catch(() => {})
+    setDone(true)
   }
   return (
     <section className="container-x py-16">

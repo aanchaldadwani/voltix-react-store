@@ -13,7 +13,7 @@ export function OrderSummary({ children, compact }) {
     <div className="card p-6">
       <h2 className="text-xl font-bold">Order summary</h2>
       {!compact && (
-        <form onSubmit={(e) => { e.preventDefault(); if (applyCoupon(code)) setCode('') }} className="mt-5 flex gap-2">
+        <form onSubmit={async (e) => { e.preventDefault(); if (await applyCoupon(code)) setCode('') }} className="mt-5 flex gap-2">
           <div className="relative flex-1">
             <FiTag className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
             <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Coupon code" className="input pl-10" aria-label="Coupon code" />

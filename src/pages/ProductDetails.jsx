@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { FiHeart, FiShoppingBag, FiTruck, FiShield, FiRefreshCw, FiCheck, FiShare2 } from 'react-icons/fi'
 import { FaHeart } from 'react-icons/fa'
-import { PRODUCTS, findProduct, img, discount, reviewsFor, categoryName } from '../data/products'
+import { img, discount, reviewsFor, categoryName } from '../data/products'
 import { useStore } from '../context/StoreContext'
 import { navigate } from '../lib/router'
 import { cx, money, useTitle } from '../lib/utils'
@@ -103,15 +103,15 @@ function Reviews({ p }) {
 }
 
 export default function ProductDetails({ slug }) {
+  const { products, findProduct, addToCart, toggleWishlist, inWishlist, toast } = useStore()
   const p = findProduct(slug)
-  const { addToCart, toggleWishlist, inWishlist, toast } = useStore()
   const [color, setColor] = useState(p?.colors[0])
   const [qty, setQty] = useState(1)
   const [tab, setTab] = useState('description')
   useTitle(p?.name)
   if (!p) return <NotFound />
 
-  const related = PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id).concat(PRODUCTS.filter((x) => x.category !== p.category)).slice(0, 4)
+  const related = products.filter((x) => x.category === p.category && x.id !== p.id).concat(products.filter((x) => x.category !== p.category)).slice(0, 4)
   const saved = inWishlist(p.id)
 
   return (
@@ -150,12 +150,14 @@ export default function ProductDetails({ slug }) {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <QtyPicker value={qty} onChange={(v) => setQty(Math.max(1, Math.min(10, v)))} />
-            <button onClick={() => addToCart(p, qty, color)} className="btn-primary h-12 flex-1"><FiShoppingBag /> Add to cart</button>
+            <button onClick={() => addToCart(p, Math.min(qty, p.stock), color)} disabled={p.stock < 1} className="btn-primary h-12 flex-1 disabled:opacity-50"><FiShoppingBag /> {p.stock < 1 ? 'Sold out' : 'Add to cart'}</button>
             <button onClick={() => toggleWishlist(p)} className={cx('grid size-12 place-items-center rounded-full border border-line transition hover:border-ink', saved && 'text-sale')} aria-label="Wishlist">{saved ? <FaHeart /> : <FiHeart />}</button>
             <button onClick={() => { navigator.clipboard?.writeText(window.location.href).catch(() => {}); toast('Link copied') }} className="grid size-12 place-items-center rounded-full border border-line hover:border-ink" aria-label="Share"><FiShare2 /></button>
           </div>
-          <button onClick={() => { addToCart(p, qty, color, { open: false }); navigate('/checkout') }} className="btn-volt mt-3 h-12 w-full">Buy it now</button>
-          <p className={cx('mt-3 text-sm font-medium', p.stock < 10 ? 'text-sale' : 'text-green-600')}>● In stock – ready to ship today</p>
+          <button onClick={() => { addToCart(p, Math.min(qty, p.stock), color, { open: false }); navigate('/checkout') }} disabled={p.stock < 1} className="btn-volt mt-3 h-12 w-full disabled:opacity-50">Buy it now</button>
+          <p className={cx('mt-3 text-sm font-medium', p.stock < 10 ? 'text-sale' : 'text-green-600')}>
+            ● {p.stock < 1 ? 'Out of stock – back soon' : p.stock < 10 ? `Only ${p.stock} left – order soon` : 'In stock – ready to ship today'}
+          </p>
 
           <div className="mt-8 grid gap-3 rounded-2xl bg-surface p-5 text-sm sm:grid-cols-3">
             {[[FiTruck, 'Free delivery over $99'], [FiShield, '2-year warranty'], [FiRefreshCw, '30-day returns']].map(([I, t]) => (

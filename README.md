@@ -1,6 +1,6 @@
 # Voltix – React E-commerce Store
 
-A modern, fully responsive **10-page electronics store** built with **React 19** and **Tailwind CSS v4**.
+A modern, fully responsive **10-page electronics store** built with **React 19** and **Tailwind CSS v4**, with a **Python (Flask) + MySQL backend** for products, accounts, orders and more.
 
 **Live demo:** https://aanchaldadwani.github.io/voltix-react-store/
 
@@ -26,7 +26,8 @@ Bonus: a **Design system** page (`/style-guide`) showing the colour tokens, typo
 ## Features
 
 - Slide-out cart drawer, toast notifications and smooth scroll/entry animations
-- Cart, wishlist, orders and login saved in `localStorage`
+- **Backend (Flask + MySQL):** products and stock from the database, register/login with hashed passwords and JWT, orders priced and saved by the server, order history with live status, wishlist synced to the account, coupons, contact form and newsletter – see [`backend/README.md`](backend/README.md)
+- **Demo mode:** without a backend the store still works fully, saving cart, wishlist, orders and login in `localStorage` (this is how the live demo runs)
 - Discount badges, ratings, coupon codes, tax and shipping calculation
 - Mobile-first responsive layout (phone, tablet, desktop)
 - Reusable components (`ProductCard`, `QtyPicker`, `Stars`, `PageHeader`, …)
@@ -35,7 +36,9 @@ Bonus: a **Design system** page (`/style-guide`) showing the colour tokens, typo
 
 ## Tech stack
 
-React 19 · Tailwind CSS v4 · Vite · React Icons
+**Frontend:** React 19 · Tailwind CSS v4 · Vite · React Icons
+
+**Backend:** Python · Flask · MySQL · JWT · pytest
 
 ## Run locally
 
@@ -45,16 +48,20 @@ npm run dev      # start dev server
 npm run build    # production build into /docs
 ```
 
+To use the backend, start it (see [`backend/README.md`](backend/README.md)), then create a `.env` file in the
+project root with `VITE_API_URL=http://127.0.0.1:5000` and restart `npm run dev`.
+
 ## Project structure
 
 ```
 src/
   components/   Navbar, Footer, ProductCard, CartDrawer, Toasts, UI helpers
-  context/      StoreContext – cart, wishlist, orders, user
+  context/      StoreContext – cart, wishlist, orders, user (uses the API when connected)
   data/         products.js – products, categories, reviews
-  lib/          router (hash routing) and utilities
+  lib/          router (hash routing), api.js (backend client) and utilities
   pages/        Home, Shop, ProductDetails, Cart, Checkout, OrderSuccess,
                 Wishlist, Account, About, Contact, StyleGuide, NotFound
+backend/        Flask + MySQL API, database schema and tests
 docs/           production build served by GitHub Pages
 ```
 

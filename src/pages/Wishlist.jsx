@@ -1,14 +1,14 @@
 import { FiHeart, FiShoppingBag, FiTrash2 } from 'react-icons/fi'
 import { useStore } from '../context/StoreContext'
 import { Link } from '../lib/router'
-import { PRODUCTS, img, categoryName } from '../data/products'
+import { img, categoryName } from '../data/products'
 import { money, useTitle } from '../lib/utils'
 import { PageHeader, EmptyState, Stars } from '../components/ui'
 
 export default function Wishlist() {
   useTitle('Wishlist')
-  const { wishlist, toggleWishlist, addToCart } = useStore()
-  const items = PRODUCTS.filter((p) => wishlist.includes(p.id))
+  const { products, wishlist, toggleWishlist, addToCart } = useStore()
+  const items = products.filter((p) => wishlist.includes(p.id))
   const moveAll = () => items.forEach((p) => { addToCart(p, 1, p.colors[0], { open: false }); toggleWishlist(p) })
 
   return (

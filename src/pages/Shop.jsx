@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { FiFilter, FiGrid, FiList, FiX, FiSearch, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
-import { CATEGORIES, PRODUCTS, BRANDS } from '../data/products'
+import { CATEGORIES, BRANDS } from '../data/products'
+import { useStore } from '../context/StoreContext'
 import { navigate, toQuery } from '../lib/router'
 import { cx, money, useTitle } from '../lib/utils'
 import ProductCard from '../components/ProductCard'
@@ -25,6 +26,7 @@ export default function Shop({ query }) {
   const sale = query.sale === '1'
   const sort = query.sort || 'featured'
   const page = Number(query.page) || 1
+  const { products } = useStore()
   const [view, setView] = useState('grid')
   const [panel, setPanel] = useState(false)
   const [search, setSearch] = useState(q)
@@ -40,7 +42,7 @@ export default function Shop({ query }) {
 
   const results = useMemo(() => {
     const needle = q.toLowerCase()
-    return PRODUCTS.filter(
+    return products.filter(
       (p) =>
         (!cats.length || cats.includes(p.category)) &&
         (!brands.length || brands.includes(p.brand)) &&
@@ -49,7 +51,7 @@ export default function Shop({ query }) {
         (!sale || p.oldPrice) &&
         (!needle || `${p.name} ${p.brand} ${p.category} ${p.short}`.toLowerCase().includes(needle))
     ).sort(SORTS[sort]?.fn ?? SORTS.featured.fn)
-  }, [q, cats.join(), brands.join(), max, minRating, sale, sort])
+  }, [products, q, cats.join(), brands.join(), max, minRating, sale, sort])
 
   const pages = Math.max(1, Math.ceil(results.length / PER_PAGE))
   const shown = results.slice((page - 1) * PER_PAGE, page * PER_PAGE)
@@ -74,7 +76,7 @@ export default function Shop({ query }) {
                 <input type="checkbox" checked={cats.includes(c.id)} onChange={() => toggle('cat', cats, c.id)} className="size-4 accent-brand" />
                 {c.name}
               </span>
-              <span className="text-xs text-muted">{PRODUCTS.filter((p) => p.category === c.id).length}</span>
+              <span className="text-xs text-muted">{products.filter((p) => p.category === c.id).length}</span>
             </label>
           ))}
         </div>

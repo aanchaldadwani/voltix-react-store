@@ -16,6 +16,8 @@ export default function OrderSuccess({ id }) {
   useTitle('Order confirmed')
   const { orders } = useStore()
   const o = orders.find((x) => x.id === id)
+  // Status comes from the server when a backend is connected (Processing → Packed → Shipped → Delivered).
+  const reached = Math.max(0, ['Processing', 'Packed', 'Shipped', 'Delivered'].indexOf(o?.status))
   if (!o) return <section className="container-x py-20"><EmptyState icon={FiPackage} title="Order not found" text="We couldn't find that order on this device." action={<Link to="/account" className="btn-primary">View my orders</Link>} /></section>
 
   const eta = new Date(o.date)
@@ -36,9 +38,9 @@ export default function OrderSuccess({ id }) {
           <ol className="mt-6 grid grid-cols-4">
             {TRACK.map((t, i) => (
               <li key={t.label} className="relative flex flex-col items-center text-center">
-                {i > 0 && <span className={cx('absolute right-1/2 top-5 h-0.5 w-full', i === 0 ? 'bg-green-500' : 'bg-line')} />}
-                <span className={cx('relative z-10 grid size-10 place-items-center rounded-full', i === 0 ? 'bg-green-500 text-white' : 'bg-surface text-muted')}><t.icon /></span>
-                <span className={cx('mt-2 text-xs font-semibold sm:text-sm', i === 0 ? 'text-ink' : 'text-muted')}>{t.label}</span>
+                {i > 0 && <span className={cx('absolute right-1/2 top-5 h-0.5 w-full', i <= reached ? 'bg-green-500' : 'bg-line')} />}
+                <span className={cx('relative z-10 grid size-10 place-items-center rounded-full', i <= reached ? 'bg-green-500 text-white' : 'bg-surface text-muted')}><t.icon /></span>
+                <span className={cx('mt-2 text-xs font-semibold sm:text-sm', i <= reached ? 'text-ink' : 'text-muted')}>{t.label}</span>
               </li>
             ))}
           </ol>

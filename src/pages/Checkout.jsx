@@ -24,6 +24,8 @@ export default function Checkout() {
   const [step, setStep] = useState(1)
   const [f, setF] = useState({ name: user?.name ?? '', email: user?.email ?? '', phone: '', address: '', city: '', zip: '', country: 'Pakistan', delivery: 'standard', payment: 'card', card: '', exp: '', cvc: '' })
   const [err, setErr] = useState({})
+  const [placing, setPlacing] = useState(false)
+  const [orderError, setOrderError] = useState('')
   const up = (k) => (e) => setF({ ...f, [k]: e.target.value })
 
   if (cart.length === 0) {
@@ -57,11 +59,19 @@ export default function Checkout() {
   const deliveryFee = DELIVERY.find((d) => d.id === f.delivery).price
   const finalTotal = totals.total + deliveryFee
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    if (!validate(3)) return
-    const id = placeOrder({ customer: { name: f.name, email: f.email, phone: f.phone }, address: `${f.address}, ${f.city} ${f.zip}, ${f.country}`, delivery: DELIVERY.find((d) => d.id === f.delivery), payment: f.payment === 'card' ? `Card ending ${f.card.slice(-4)}` : f.payment === 'paypal' ? 'PayPal' : 'Cash on delivery', grandTotal: finalTotal })
-    navigate(`/order/${id}`)
+    if (!validate(3) || placing) return
+    setPlacing(true)
+    setOrderError('')
+    try {
+      const id = await placeOrder({ customer: { name: f.name, email: f.email, phone: f.phone }, address: `${f.address}, ${f.city} ${f.zip}, ${f.country}`, delivery: DELIVERY.find((d) => d.id === f.delivery), payment: f.payment === 'card' ? `Card ending ${f.card.slice(-4)}` : f.payment === 'paypal' ? 'PayPal' : 'Cash on delivery', grandTotal: finalTotal })
+      navigate(`/order/${id}`)
+    } catch (x) {
+      setOrderError(x.message)
+    } finally {
+      setPlacing(false)
+    }
   }
 
   return (
@@ -137,8 +147,9 @@ export default function Checkout() {
 
             <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-6">
               {step > 1 ? <button type="button" onClick={() => setStep(step - 1)} className="btn-outline">Back</button> : <Link to="/cart" className="btn-outline">Back to cart</Link>}
-              {step < 3 ? <button type="button" onClick={next} className="btn-primary">Continue</button> : <button className="btn-volt"><FiLock /> Place order · {money(finalTotal)}</button>}
+              {step < 3 ? <button type="button" onClick={next} className="btn-primary">Continue</button> : <button disabled={placing} className="btn-volt disabled:opacity-60"><FiLock /> {placing ? 'Placing order…' : `Place order · ${money(finalTotal)}`}</button>}
             </div>
+            {orderError && <p role="alert" className="mt-4 rounded-xl bg-sale/10 px-4 py-3 text-sm font-medium text-sale">{orderError}</p>}
           </form>
         </div>
 

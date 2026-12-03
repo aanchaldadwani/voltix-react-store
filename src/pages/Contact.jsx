@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { FiMail, FiPhone, FiMapPin, FiClock, FiSend, FiCheck, FiChevronDown } from 'react-icons/fi'
 import { cx, useTitle } from '../lib/utils'
+import { api, apiEnabled } from '../lib/api'
 import { PageHeader, Field, Reveal, SectionHeading } from '../components/ui'
 
 const INFO = [
@@ -28,14 +29,27 @@ export default function Contact({ query }) {
     if (query.s === 'faq') setTimeout(() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' }), 200)
   }, [query.s])
 
-  const submit = (e) => {
+  const [sending, setSending] = useState(false)
+  const submit = async (e) => {
     e.preventDefault()
     const er = {}
     if (f.name.trim().length < 2) er.name = 'Please enter your name'
     if (!/^\S+@\S+\.\S+$/.test(f.email)) er.email = 'Please enter a valid email'
     if (f.message.trim().length < 10) er.message = 'Message should be at least 10 characters'
     setErr(er)
-    if (!Object.keys(er).length) setSent(true)
+    if (Object.keys(er).length) return
+    if (apiEnabled) {
+      setSending(true)
+      try {
+        await api('/contact', { method: 'POST', body: f })
+      } catch (x) {
+        setErr({ message: x.message })
+        return
+      } finally {
+        setSending(false)
+      }
+    }
+    setSent(true)
   }
 
   return (
@@ -70,7 +84,7 @@ export default function Contact({ query }) {
                 <select className="input" value={f.subject} onChange={(e) => setF({ ...f, subject: e.target.value })}>{['Order question', 'Product advice', 'Returns & refunds', 'Partnership', 'Other'].map((s) => <option key={s}>{s}</option>)}</select>
               </Field>
               <Field label="Message" error={err.message} className="sm:col-span-2"><textarea rows={5} className="input" value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} /></Field>
-              <button className="btn-primary sm:col-span-2 sm:w-fit"><FiSend /> Send message</button>
+              <button disabled={sending} className="btn-primary sm:col-span-2 sm:w-fit disabled:opacity-60"><FiSend /> {sending ? 'Sending…' : 'Send message'}</button>
             </form>
           )}
         </Reveal>

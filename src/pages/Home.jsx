@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { FiArrowRight, FiTruck, FiShield, FiRefreshCw, FiLock, FiChevronLeft, FiChevronRight, FiZap } from 'react-icons/fi'
 import { Link } from '../lib/router'
 import { useStore } from '../context/StoreContext'
-import { CATEGORIES, PRODUCTS, PHOTOS, img, findProduct, discount } from '../data/products'
+import { CATEGORIES, PHOTOS, img, discount } from '../data/products'
 import { money, cx, useTitle } from '../lib/utils'
 import ProductCard from '../components/ProductCard'
 import { Reveal, SectionHeading, Stars } from '../components/ui'
@@ -73,7 +73,7 @@ function useCountdown() {
 }
 
 function DealOfTheDay() {
-  const { addToCart } = useStore()
+  const { addToCart, findProduct } = useStore()
   const p = findProduct('mini-4k-drone')
   const [h, m, s] = useCountdown()
   return (
@@ -124,8 +124,9 @@ const TESTIMONIALS = [
 
 export default function Home() {
   useTitle()
+  const { products } = useStore()
   const [tab, setTab] = useState('best')
-  const list = PRODUCTS.filter(TABS.find((t) => t.id === tab).filter).slice(0, 8)
+  const list = products.filter(TABS.find((t) => t.id === tab).filter).slice(0, 8)
 
   return (
     <>
