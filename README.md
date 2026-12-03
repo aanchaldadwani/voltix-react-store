@@ -51,6 +51,17 @@ npm run build    # production build into /docs
 To use the backend, start it (see [`backend/README.md`](backend/README.md)), then create a `.env` file in the
 project root with `VITE_API_URL=http://127.0.0.1:5000` and restart `npm run dev`.
 
+## Deploy on Netlify
+
+`netlify.toml` is included: in Netlify choose **Add new site → Import from GitHub**, pick this repo and click Deploy
+(build command `npm run build`, publish folder `docs`). To connect the live backend, add the environment variable
+`VITE_API_URL` (your API's address) in Netlify before deploying. The demo is also live on GitHub Pages.
+
+## SEO
+
+Page titles and meta description, Open Graph and Twitter share image (`public/og-image.jpg`), structured data,
+canonical URL and `robots.txt`.
+
 ## Project structure
 
 ```
